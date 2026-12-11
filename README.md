@@ -1,23 +1,34 @@
-# Manual QA Testing Portfolio — Web Applications Audit
+# QA & Software Testing Portfolio — Eng. Shahd Hossam
 
-**Prepared by:** Eng. Shahd Hossam (`ShahdHossam9`)  
-**Audit Date:** December 10–11, 2026  
-**Scope:** Non-destructive Manual & Exploratory QA Testing, Functional Verification, UI/UX & Responsive Checks (`1440×900` Desktop & `390×844` Mobile), i18n/RTL Verification, SEO & Accessibility Review, and HTTP Security Header Inspection across three live web platforms.
-
----
-
-## Tested Platforms Summary
-
-| # | Platform | Target URL | Primary Stack Observed | Key Confirmed Findings | Report |
-|---|---|---|---|---|---|
-| 1 | **Moga AI** | https://moga-ai.com/ | Angular / SSR + Cloudflare | Empty `/ar/contact-us` (no form), broken `EN` switch & `/en/home` stays Arabic (`rtl`), no 404 page, 54 lazy images unloaded in hidden sections, H1 spacing typo, missing `og:image` & security headers | [Moga AI QA Report](./moga-ai/QA_Test_Report_and_Test_Cases.md) |
-| 2 | **Wfrley** | https://wfrley.com/ | Angular + Cloudflare | Broken RTL switch (`dir` stays empty & `lang="en"` when Arabic is selected), `/login` & unknown routes throw `NG04002` + blank page, broken `bootstrap-icons.js` CDN (`ERR_BLOCKED_BY_ORB`), HTML returned for `robots.txt`/`sitemap.xml`, 3 `<h1>` tags, slow load (`~43.4s`) | [Wfrley QA Report](./wfrley/QA_Test_Report_and_Test_Cases.md) |
-| 3 | **Growth Wave** | https://growthwave-sa.com/home | Angular + ASP.NET + Cloudflare | Runtime `TypeError` (`nativeElement` undefined) on `/aboutus`, failing Moodle course thumbnails on `/Courses`, invalid `<meta charset+viewport>` disabling zoom, HTML returned for `robots.txt`/`sitemap.xml`, 0 `<h1>` tags, 14/14 images missing `alt`, `X-Powered-By: ASP.NET` exposed | [Growth Wave QA Report](./growthwave-sa/QA_Test_Report_and_Test_Cases.md) |
+**Author:** Eng. Shahd Hossam ([ShahdHossam9](https://github.com/ShahdHossam9))  
+**Scope:** Manual & Exploratory QA Testing, Functional & Regression Audits, Test Case Suites, Frontend/Flutter UI Reviews, API & Security Header Audits, SEO & Accessibility Verification.
 
 ---
 
-## Testing Methodology & Boundaries
+## Live Web Platform Audits (December 2026)
 
-- **Non-destructive live inspection:** Verified live DOM, routing, navigation flows, language switchers, client-side form validation, console/runtime errors, network requests, image loading after full-page scroll, responsive viewports, HTTP response headers, and SEO/accessibility attributes.
-- **Production safety:** No production forms were submitted to backend endpoints, no test user accounts were created on live servers, and no automated load/stress or security exploitation payloads were sent.
-- **Clean artifacts:** Tool-generated browser extension errors (if any) were excluded; every reported defect includes direct observed evidence from live runs on **December 10–11, 2026**.
+| # | Platform | Target URL | Key Areas Tested | Report |
+|---|---|---|---|---|
+| 1 | **Moga AI** | https://moga-ai.com/ | Navigation, Contact flow, EN/AR i18n, Lazy images, SEO, Security headers, Mobile responsiveness | [moga-ai/QA_Test_Report_and_Test_Cases.md](./moga-ai/QA_Test_Report_and_Test_Cases.md) |
+| 2 | **Wfrley** | https://wfrley.com/ | Pricing & Register flows, Arabic RTL/LTR, Angular routing & 404, External CDN scripts, SEO, Security headers | [wfrley/QA_Test_Report_and_Test_Cases.md](./wfrley/QA_Test_Report_and_Test_Cases.md) |
+| 3 | **Growth Wave** | https://growthwave-sa.com/home | Multilingual EN/AR switch, Courses/Moodle integration, Contact validation, JS runtime errors, SEO & Accessibility | [growthwave-sa/QA_Test_Report_and_Test_Cases.md](./growthwave-sa/QA_Test_Report_and_Test_Cases.md) |
+
+---
+
+## Additional QA Audit & Bug Reports
+
+| # | Project / Platform | Focus Areas | Files |
+|---|---|---|---|
+| 4 | **PRIMO IPTV** | Full-stack QA & Technical Audit (Web Panel + Mobile TV App action list) | [PRIMO_IPTV_Full_QA_Report.md](./primo-iptv/PRIMO_IPTV_Full_QA_Report.md) · [PRIMO_TV_FINAL_ACTION_LIST.md](./primo-iptv/PRIMO_TV_FINAL_ACTION_LIST.md) |
+| 5 | **Shgarde E-Commerce** | Site-wide Technical & SEO Audit, Execution Scenarios, Master QA Report | [shgarde_site_audit_report.md](./shgarde/shgarde_site_audit_report.md) · [TESTING_AND_EXECUTION_REPORT.md](./shgarde/TESTING_AND_EXECUTION_REPORT.md) · [eng_shahd_hossam_full_site_report.md](./shgarde/eng_shahd_hossam_full_site_report.md) · [HTML Report](./shgarde/shgarde_site_audit_report.html) |
+| 6 | **Serv5 Hub** | Flutter & Architecture Code Audit, UI/UX Issues & Portfolio PDF | [serv5_hub_audit_report.md](./serv5-hub/serv5_hub_audit_report.md) · [serv5_hub_flutter_issues.md](./serv5-hub/serv5_hub_flutter_issues.md) · [Serv5_QA_Audit_Portfolio.pdf](./serv5-hub/Serv5_QA_Audit_Portfolio.pdf) |
+| 7 | **Saleszawy SaaS** | Production API-to-UI Sync, Plan Selection, Hero Metrics & Link Audit | [saleszawy-qa-report.md](./saleszawy/saleszawy-qa-report.md) |
+| 8 | **Pizza Plaza** | Storefront & Management Platform Manual QA Bug Reports | [pizza_plaza_qa_report_ar.txt](./pizza-plaza/pizza_plaza_qa_report_ar.txt) · [Professional_QA_Bug_Report_v2.txt](./pizza-plaza/Professional_QA_Bug_Report_v2.txt) |
+| 9 | **Barka Global / Tolba ERP** | Web & ERP Functional Bug Reports (AR & EN) | [Bug_Report_Tolba_ERP_Shahd_Hosam.txt](./barka-global-tolba-erp/Bug_Report_Tolba_ERP_Shahd_Hosam.txt) · [bug_report_shahd_hosam.txt](./barka-global-tolba-erp/bug_report_shahd_hosam.txt) · [QA_Bug_Report_Shahd_Hosam_Ar.txt](./barka-global-tolba-erp/QA_Bug_Report_Shahd_Hosam_Ar.txt) |
+| 10 | **Wekala ERP** | HR / Employees & Treasury Functional Bug Report | [Professional_Bug_Report_Shahd_Hossam.txt](./wekala-erp/Professional_Bug_Report_Shahd_Hossam.txt) |
+
+---
+
+## Privacy & Sanitization Notice
+
+All credentials, test phone numbers, private emails, and internal developer/backdoor details were sanitized or excluded prior to public publication. Non-destructive testing principles were followed across all live audits.
