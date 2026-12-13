@@ -1,0 +1,130 @@
+================================================================================
+           تقرير الاختبار الاحترافي - النقطة الثالثة من Deliverables Checklist
+           APIs — Postman Validation & Zero 500 Errors
+================================================================================
+
+المُعِدّة     : م. شهد حسام
+تاريخ التقرير : 2026-06-17
+نوع الاختبار  : API Automated Testing & Postman Collection Execution (Newman)
+المشروع       : Serv5 — serv5-last-last-main
+
+================================================================================
+
+الحالة المطلوبة : Zero 500 Errors عند تشغيل الـ Postman Collection بالكامل
+الحالة الفعلية  : FAILED — تم اكتشاف 2 من أخطاء الـ (500 Internal Server Error) بالإضافة لـ 404
+
+================================================================================
+القسم الأول: ملخص تشغيل Newman (Postman API Collection)
+================================================================================
+
+- أداة التشغيل        : Newman v6.1.3 (مُشغل Postman CLI)
+- إجمالي الطلبات (Req) : 29 طلب API
+- الطلبات الناجحة     : 26 طلب ناجح (StatusCodes: 200, 201)
+- الطلبات الفاشلة      : 3 طلبات (2 أخطاء 500 و 1 خطأ 404)
+- مدة التشغيل الكلية  : 40 ثانية
+
+التفصيل البرمجي للطلبات وحالتها:
+  [FAIL] POST /api/v1/register                   — 500 Internal Server Error (2.5s)
+  [PASS] POST /api/v1/login                      — 200 OK (1022ms)
+  [FAIL] GET  /api/v1/me                         — 500 Internal Server Error (16.8s)
+  [FAIL] POST /api/v1/logout                     — 500 Internal Server Error (1267ms)
+  [PASS] GET  /api/v1/pages/home?lang=ar         — 200 OK (569ms)
+  [PASS] GET  /api/v1/settings?lang=ar          — 200 OK (424ms)
+  [PASS] GET  /api/v1/nav-links?lang=ar          — 200 OK (432ms)
+  [PASS] GET  /api/v1/footer-data?lang=ar        — 200 OK (404ms)
+  [PASS] GET  /api/v1/team?lang=ar               — 200 OK (386ms)
+  [PASS] GET  /api/v1/testimonials?lang=ar       — 200 OK (448ms)
+  [PASS] GET  /api/v1/bank-accounts?lang=ar...   — 200 OK (447ms)
+  [PASS] GET  /api/v1/features?lang=ar           — 200 OK (462ms)
+  [PASS] GET  /api/v1/pricing-plans?lang=ar      — 200 OK (425ms)
+  [PASS] GET  /api/v1/blog?lang=ar               — 200 OK (442ms)
+  [PASS] GET  /api/v1/blog/categories?lang=ar    — 200 OK (389ms)
+  [PASS] GET  /api/v1/blog/trending?lang=ar      — 200 OK (544ms)
+  [PASS] GET  /api/v1/blog/1?lang=ar             — 200 OK (435ms)
+  [PASS] GET  /api/v1/services?lang=ar           — 200 OK (414ms)
+  [PASS] GET  /api/v1/services/web-dev...        — 200 OK (413ms)
+  [PASS] GET  /api/v1/portfolio?lang=ar          — 200 OK (433ms)
+  [PASS] GET  /api/v1/portfolio/categories       — 200 OK (430ms)
+  [PASS] GET  /api/v1/portfolio/1?lang=ar        — 200 OK (379ms)
+  [PASS] GET  /api/v1/products?lang=ar           — 200 OK (424ms)
+  [FAIL] GET  /api/v1/products/1?lang=ar         — 404 Not Found (581ms)
+  [PASS] GET  /api/v1/careers?lang=ar            — 200 OK (721ms)
+  [PASS] POST /api/v1/careers/apply              — 200 OK (807ms)
+  [PASS] POST /api/v1/contact                    — 201 Created (4.5s)
+  [PASS] POST /api/v1/quotations                 — 201 Created (539ms)
+  [PASS] POST /api/v1/consultations              — 201 Created (526ms)
+
+================================================================================
+القسم الثاني: المشاكل البرمجية المكتشفة وتفصيلها (بدون حلول)
+================================================================================
+
+----------------------------------------------------------
+[مشكلة #1] — CRITICAL — خطأ 500 عند تسجيل مستخدم جديد (Register)
+----------------------------------------------------------
+الخطورة    : CRITICAL
+الوصف      : عند استدعاء endpoint التسجيل `POST /api/v1/register` يفشل الخادم 
+             ويرد بـ 500 Internal Server Error.
+السبب الفني : الموديل `User` يحتوي في دالة الـ boot على حدث:
+             `static::created(function ($user) { $user->assignRole('read_only'); });`
+             لكن دور `read_only` غير معرّف أو غير موجود افتراضياً في قاعدة البيانات 
+             ضمن الـ Spatie Spatie/Permission guards، مما يسبب استثناء:
+             `Spatie\Permission\Exceptions\RoleDoesNotExist: There is no role named 'read_only' for guard 'web'`
+الملفات    : 
+  - `backend/app/Models/User.php`
+  - `backend/vendor/spatie/laravel-permission`
+
+----------------------------------------------------------
+[مشكلة #2] — CRITICAL — خطأ 500 عند طلب البيانات الشخصية (Me) والـ (Logout)
+----------------------------------------------------------
+الخطورة    : CRITICAL
+الوصف      : أي endpoint محمي بـ `auth:sanctum` مثل `GET /api/v1/me` و `POST /api/v1/logout` 
+             يرجع خطأ 500 Internal Server Error إذا لم يتم تضمين التوكن أو توجيه المستخدم.
+السبب الفني : عدم وجود تعريف لراوت تسجيل الدخول الافتراضي `Route [login]` في ملفات الراوتس، 
+             بحيث يقوم ميدلوير Laravel بتحويل أي طلب غير مصرح به تلقائياً إلى صفحة الـ login 
+             عبر `route('login')` مما يسبب استثناء:
+             `Symfony\Component\Routing\Exception\RouteNotFoundException: Route [login] not defined.`
+الملفات    :
+  - `backend/routes/api.php`
+  - `backend/app/Http/Controllers/Api/AuthController.php`
+
+----------------------------------------------------------
+[مشكلة #3] — HIGH — فشل طلب تفاصيل المنتج برقم المعرف (404 Not Found)
+----------------------------------------------------------
+الخطورة    : HIGH
+الوصف      : طلب تفاصيل المنتج `GET /api/v1/products/1` يرجع كود `404 Not Found` بدلاً من 200.
+السبب الفني : الـ controller يعتمد على البحث باستخدام الـ `slug` بدلاً من الـ `id` في السطر:
+             `Product::where('slug', $slug)->where('is_active', true)->firstOrFail();`
+             بينما مجموعة Postman تحاول البحث برقم المعرف `1`.
+الملفات    :
+  - `backend/app/Http/Controllers/Api/ProductController.php`
+
+----------------------------------------------------------
+[مشكلة #4] — MEDIUM — تحذير Newman لتحميل ملف السيرة الذاتية (CV)
+----------------------------------------------------------
+الخطورة    : MEDIUM
+الوصف      : عند طلب تقديم الوظيفة `POST /api/v1/careers/apply` يظهر خطأ:
+             `Form param cv, file load error: missing file source`
+الأثر      : على الرغم من رجوع كود 200 بنجاح، إلا أن ملف السيرة الذاتية لا يُرفع فعلياً 
+             بسبب عدم وجود الملف الفيزيائي محلياً أثناء تشغيل Newman التلقائي.
+
+================================================================================
+القسم الثالث: ملخص القبول والرفض للمعيار
+================================================================================
+
+  المعيار                                  الحالة المطلوبة    الحالة الفعلية
+  ─────────────────────────────────────────────────────────────────────────────
+  جميع طلبات الـ API ترجع ناجحة           Zero 500 Errors    [FAIL] 2 أخطاء 500
+  توفير المسار البديل للوصول (404)        خالي من الـ 404     [FAIL] خطأ 404
+  استقرار الـ Auth endpoints               مستقرة وسليمة      [FAIL] أخطاء بالدور والتحويل
+
+================================================================================
+القسم الرابع: الخلاصة النهائية
+================================================================================
+
+النقطة الثالثة من Deliverables Checklist الخاصة بالـ APIs لم تجتز الفحص بنجاح.
+تم رصد أخطاء 500 فادحة نتيجة لغياب الدور `read_only` وعدم تحديد راوت `login` الافتراضي 
+للحماية في Sanctum، بالإضافة لتعارض الـ ID مع الـ Slug في الـ Products.
+
+================================================================================
+             م. شهد حسام — تقرير تدقيق جودة النقطة الثالثة
+================================================================================
