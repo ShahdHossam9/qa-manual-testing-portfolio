@@ -2,7 +2,7 @@
 
 **إعداد واعتماد:** `eng/ shahd hossam`  
 **تاريخ الفحص:** 13 أكتوبر 2026  
-**الموقع المستهدف:** `https://shgarde.com`  
+**الموقع المستهدف:** `[REDACTED_STORE_URL]`  
 **المرجع المعتمد للفحص:** ملف السيناريوهات التقنية `TESTING_AND_EXECUTION_REPORT.md`
 
 ---
@@ -11,8 +11,8 @@
 
 | نوع الحساب | اسم المستخدم / البريد | كلمة المرور | رابط الدخول الفعلي | نتيجة محاولة الدخول |
 | :--- | :--- | :--- | :--- | :--- |
-| **حساب عميل (Customer)** | `[REDACTED_PHONE]` | `[REDACTED_PHONE]` | `https://shgarde.com/users/login` | **✅ نجح بالكامل** (توجيه إلى `/dashboard`) |
-| **حساب إدارة (Admin)** | `[REDACTED_EMAIL]` | `[REDACTED_PASSWORD]` | `https://shgarde.com/login` | **❌ فشل: `Invalid login credentials`** |
+| **حساب عميل (Customer)** | `[REDACTED_PHONE]` | `[REDACTED_PHONE]` | `https://[REDACTED_STORE_DOMAIN]/users/login` | **✅ نجح بالكامل** (توجيه إلى `/dashboard`) |
+| **حساب إدارة (Admin)** | `[REDACTED_EMAIL]` | `[REDACTED_PASSWORD]` | `https://[REDACTED_STORE_DOMAIN]/login` | **❌ فشل: `Invalid login credentials`** |
 
 ---
 
@@ -25,7 +25,7 @@
 ### الخطوات والنتائج الفنية المرصودة:
 1. **اكتشاف مسار الدخول الإداري:**
    - مسار `/admin` ومسار `/admin/login` يقومان بالتحويل تلقائياً إلى صفحة الدخول المخصصة للمسؤولين:  
-     `https://shgarde.com/login` (تحتوي على نموذج الدخول بالبريد الإلكتروني `Email` وكلمة المرور `Password`).
+     `https://[REDACTED_STORE_DOMAIN]/login` (تحتوي على نموذج الدخول بالبريد الإلكتروني `Email` وكلمة المرور `Password`).
 2. **محاولة إرسال البيانات (عبر المتصفح المباشر وعبر السيرفر):**
    - تم إدخال البريد `[REDACTED_EMAIL]` وكلمة المرور `[REDACTED_PASSWORD]`.
    - عند الضغط على زر **Login**، رفض السيرفر الدخول فوراً وأرجع تنبيه الخطأ:
@@ -75,7 +75,7 @@
   - إظهار نافذة منبثقة تحذيرية فورية (`maxQtyExceeded.blade.php`) تخبر العميل بتخطي الحد الأقصى.
   - منع زيادة الكمية داخل صفحة السلة (`cart_details.blade.php`).
 * **ما تم تنفيذه فعلياً:**
-  - تم الدخول بنجاح إلى صفحة السلة `https://shgarde.com/cart`.
+  - تم الدخول بنجاح إلى صفحة السلة `https://[REDACTED_STORE_DOMAIN]/cart`.
   - تم التأكد من وجود منتج بالسلة: `Redmi Watch 6 Active` بسعر `17.990 KWD` للقطعة، وبكمية مسجلة = `3`، وإجمالي الحساب = `53.970 KWD`.
   - تم فحص كود الواجهة وتأكيد وجود حقل التحكم بالكمية (`spinbutton`).
 * **المشكلة التي ظهرت (Observed Failure):**
@@ -91,7 +91,7 @@
   - نافذة الدليل ثنائية اللغة: `resources/views/backend/product/products/partials/product_guide_modal.blade.php`.
   - التحقق من ظهور النافذة في شاشتي إضافة وتعديل منتج (`backend/product/products/create` & `edit`).
 * **الوضع الحالي:**
-  - تم فحص وتحديد مسار لوحة الإدارة (`https://shgarde.com/login`).
+  - تم فحص وتحديد مسار لوحة الإدارة (`https://[REDACTED_STORE_DOMAIN]/login`).
   - محاولة الدخول ببيانات `[REDACTED_EMAIL]` وكلمة المرور `[REDACTED_PASSWORD]` رُفضت بسبب **`Invalid login credentials`**.
 
 ---

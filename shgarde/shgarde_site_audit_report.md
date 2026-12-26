@@ -1,7 +1,7 @@
-# تقرير التدقيق الفني والبرمجي الشامل لموقع متجر شقردي (Shgarde.com)
+# تقرير التدقيق الفني والبرمجي الشامل لموقع متجر شقردي ([REDACTED_STORE_DOMAIN])
 
 **تاريخ الفحص:** 12 أكتوبر 2026  
-**النطاق المستهدف:** `https://shgarde.com`  
+**النطاق المستهدف:** `[REDACTED_STORE_URL]`  
 **التقنية المستخدمة:** Laravel / Active eCommerce CMS, Nginx, PHP 8.3  
 
 ---
@@ -60,21 +60,21 @@
   fbq('init', '');
   <noscript><img src="https://www.facebook.com/tr?id=&ev=PageView&noscript=1"/></noscript>
   ```
-  ثم يليه مباشرة كود آخر بالمعرف الحقيقي `1467283981649141`.
+  ثم يليه مباشرة كود آخر بالمعرف الحقيقي `[REDACTED_PIXEL_ID]`.
 * **المشكلة:** يولد طلبات فاشلة (Failed Requests) وتعارضاً في تهيئة كائن `window.fbq`.
 * **الحل:** حذف البلوك الأول الفارغ والإبقاء على البلوك الصحيح فقط.
 
 ---
 
 ### 🟠 1.3. نافذة المطور الخفية (Easter Egg Modal & Keylogger)
-* **الوصف:** تم العثور في السطور من 2675 حتى 3247 على كود يحتوي على نافذة منبثقة تحمل اسم المطور (Eng. Mohamed Soliman) وبيانات الاتصال والواتساب، بالإضافة لتوليد تردد صوتي باستخدام `AudioContext`.
+* **الوصف:** تم العثور في السطور من 2675 حتى 3247 على كود يحتوي على نافذة منبثقة تحمل اسم المطور ([REDACTED_DEV_NAME]) وبيانات الاتصال والواتساب، بالإضافة لتوليد تردد صوتي باستخدام `AudioContext`.
 * **المشكلة البرمجية:**
   * يتم تشغيل مستمع للأحداث على كامل النافذة:
     ```javascript
     document.addEventListener('keydown', function(e) {
         keyBuffer += e.key.toLowerCase();
-        if (keyBuffer.endsWith('soliman') || keyBuffer.endsWith('سليمان')) {
-            window.openSolimanSignature();
+        if (keyBuffer.endsWith('[REDACTED_TRIGGER]') || keyBuffer.endsWith('[REDACTED_TRIGGER_AR]')) {
+            window.[REDACTED_SIGNATURE_FN]();
         }
     }, true);
     ```
@@ -86,9 +86,9 @@
 ## 2. مشاكل السيو والأرشفة ومشاركة الروابط (SEO & Indexing)
 
 ### 🔴 2.1. خريطة الموقع `sitemap.xml` معطوبة وتكشف مسار السيرفر
-* **الوصف:** عند فتح رابط `https://shgarde.com/sitemap.xml`، بدلاً من إرجاع ملف XML مهيأ لبرامج زحف قوقل، تُرجع الصفحة نصاً يحوي المسار الفعلي للملف على السيرفر:
+* **الوصف:** عند فتح رابط `https://[REDACTED_STORE_DOMAIN]/sitemap.xml`، بدلاً من إرجاع ملف XML مهيأ لبرامج زحف قوقل، تُرجع الصفحة نصاً يحوي المسار الفعلي للملف على السيرفر:
   ```text
-  /home/shgarde/public_html/sitemap.xml
+  /home/[REDACTED_USER]/public_html/sitemap.xml
   ```
 * **الأثر:**
   1. تعطيل قدرة قوقل ومحركات البحث على اكتشاف وفهرسة صفحات ومنتجات المتجر.
@@ -127,7 +127,7 @@
 ### 🟡 2.3. صورة المشاركة عبر وسائل التواصل بصيغة غير مدعومة (`.svg`)
 * **الوصف:** الوسم المسند لصورة المعاينة:
   ```html
-  <meta property="og:image" content="https://shgarde.com/public/uploads/all/...svg" />
+  <meta property="og:image" content="https://[REDACTED_STORE_DOMAIN]/public/uploads/all/...svg" />
   ```
 * **المشكلة:** منصات WhatsApp، Facebook، Twitter، Telegram لا تقبل ملفات المتجهات `SVG` كصور معاينة مصغرة، مما يجعل روابط المتجر تظهر مجردة من الصور عند تداولها.
 * **الحل:** استخدام صور بأبعاد 1200×630 بكسل وبصيغة `JPG` أو `PNG` أو `WebP`.
